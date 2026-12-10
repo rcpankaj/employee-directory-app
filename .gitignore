@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Vite cache
+.vite
+
+# Local environment variables (.env.example is committed instead)
+.env
+
+CLAUDE.md
