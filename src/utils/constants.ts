@@ -1,5 +1,19 @@
+import type { Role } from '../types/auth';
+
 // How long to wait for the API before giving up (in milliseconds)
 export const API_TIMEOUT_MS = 10_000;
 
 // How many users to fetch from DummyJSON. 30 keeps the list short and easy to review.
 export const API_USERS_LIMIT = 30;
+
+// The localStorage key where the logged-in user is saved
+export const AUTH_STORAGE_KEY = 'employee-directory:auth';
+
+// Every role, in the order the login tabs show them
+export const ROLES: Role[] = ['admin', 'user'];
+
+// How each role is shown in the UI
+export const ROLE_LABELS: Record<Role, string> = {
+  admin: 'Admin',
+  user: 'User',
+};
