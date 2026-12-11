@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router';
 import './index.css';
 import App from './App.tsx';
 import { AuthProvider } from './context/AuthContext';
+import { EmployeesProvider } from './context/EmployeesContext';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -11,7 +12,10 @@ createRoot(document.getElementById('root')!).render(
     <BrowserRouter>
       {/* AuthProvider shares the logged-in user with every page */}
       <AuthProvider>
-        <App />
+        {/* EmployeesProvider fetches the employees once and shares the list */}
+        <EmployeesProvider>
+          <App />
+        </EmployeesProvider>
       </AuthProvider>
     </BrowserRouter>
   </StrictMode>,
