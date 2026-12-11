@@ -1,5 +1,7 @@
 import clsx from 'clsx';
-import { Link, NavLink } from 'react-router';
+import { Link, NavLink, useNavigate } from 'react-router';
+import { useAuth } from '../../context/AuthContext';
+import { ROLE_LABELS } from '../../utils/constants';
 
 // NavLink tells us if its link matches the current URL, so we can highlight it.
 function navLinkClass({ isActive }: { isActive: boolean }) {
@@ -12,6 +14,14 @@ function navLinkClass({ isActive }: { isActive: boolean }) {
 }
 
 function Header() {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  function handleLogout() {
+    logout();
+    navigate('/login', { replace: true });
+  }
+
   return (
     <header className="border-b border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-950">
       <nav
@@ -32,6 +42,22 @@ function Header() {
             Favorites
           </NavLink>
         </div>
+
+        {user && (
+          <div className="ml-auto flex items-center gap-3">
+            <span className="text-sm font-medium">{user.name}</span>
+            <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-700 dark:bg-gray-800 dark:text-gray-300">
+              {ROLE_LABELS[user.role]}
+            </span>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
+            >
+              Log out
+            </button>
+          </div>
+        )}
       </nav>
     </header>
   );
