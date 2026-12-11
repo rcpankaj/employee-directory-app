@@ -9,6 +9,9 @@ export const API_USERS_LIMIT = 30;
 // The localStorage key where the logged-in user is saved
 export const AUTH_STORAGE_KEY = 'employee-directory:auth';
 
+// The localStorage key where our own copy of the employee list is saved
+export const EMPLOYEES_STORAGE_KEY = 'employee-directory:employees';
+
 // Every role, in the order the login tabs show them
 export const ROLES: Role[] = ['admin', 'user'];
 
