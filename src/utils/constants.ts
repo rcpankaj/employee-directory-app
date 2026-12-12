@@ -20,3 +20,9 @@ export const ROLE_LABELS: Record<Role, string> = {
   admin: 'Admin',
   user: 'User',
 };
+
+// How long to wait after the last keystroke before searching (in milliseconds)
+export const SEARCH_DEBOUNCE_MS = 300;
+
+// The department filter value that means "show every department"
+export const ALL_DEPARTMENTS = '';
