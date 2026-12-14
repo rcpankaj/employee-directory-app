@@ -26,3 +26,7 @@ export const SEARCH_DEBOUNCE_MS = 300;
 
 // The department filter value that means "show every department"
 export const ALL_DEPARTMENTS = '';
+
+// Picture for employees added in the app (a grey person icon, so we don't need an image upload)
+export const DEFAULT_EMPLOYEE_IMAGE =
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='8' r='4' fill='%239ca3af'/><path d='M4 21c0-4 4-6 8-6s8 2 8 6z' fill='%239ca3af'/></svg>";
