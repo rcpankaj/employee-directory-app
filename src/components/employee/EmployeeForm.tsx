@@ -1,0 +1,96 @@
+import { useState, type SubmitEvent } from 'react';
+import type { EmployeeFormData } from '../../types/employee';
+import {
+  validateEmployeeForm,
+  type EmployeeFormErrors,
+} from '../../utils/validators';
+import Button from '../common/Button';
+import TextField from '../common/TextField';
+
+interface EmployeeFormProps {
+  initialValues: EmployeeFormData;
+  submitLabel: string;
+  onSubmit: (data: EmployeeFormData) => void;
+  onCancel: () => void;
+}
+
+// The text fields in the form. "image" is not here: the form doesn't change it.
+const FIELDS: {
+  name: Exclude<keyof EmployeeFormData, 'image'>;
+  label: string;
+  type?: 'text' | 'email' | 'tel';
+}[] = [
+  { name: 'firstName', label: 'First name' },
+  { name: 'lastName', label: 'Last name' },
+  { name: 'email', label: 'Email', type: 'email' },
+  { name: 'phone', label: 'Phone', type: 'tel' },
+  { name: 'department', label: 'Department' },
+  { name: 'title', label: 'Job title' },
+  { name: 'city', label: 'City' },
+];
+
+// Used for both Add and Edit: the page decides the starting values and what happens on submit.
+function EmployeeForm({
+  initialValues,
+  submitLabel,
+  onSubmit,
+  onCancel,
+}: EmployeeFormProps) {
+  const [values, setValues] = useState(initialValues);
+  const [errors, setErrors] = useState<EmployeeFormErrors>({});
+
+  function handleChange(name: keyof EmployeeFormData, value: string) {
+    setValues({ ...values, [name]: value });
+    // Remove the error of the field the user is fixing
+    setErrors({ ...errors, [name]: undefined });
+  }
+
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const foundErrors = validateEmployeeForm(values);
+    setErrors(foundErrors);
+    if (Object.values(foundErrors).some(Boolean)) {
+      return;
+    }
+    // Save the text without extra spaces at the start or end
+    onSubmit({
+      ...values,
+      firstName: values.firstName.trim(),
+      lastName: values.lastName.trim(),
+      email: values.email.trim(),
+      phone: values.phone.trim(),
+      department: values.department.trim(),
+      title: values.title.trim(),
+      city: values.city.trim(),
+    });
+  }
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      className="space-y-4 rounded-lg border border-gray-200 bg-white p-6 lg:max-w-2xl dark:border-gray-700 dark:bg-gray-800"
+    >
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {FIELDS.map((field) => (
+          <TextField
+            key={field.name}
+            label={field.label}
+            type={field.type}
+            value={values[field.name]}
+            onChange={(value) => handleChange(field.name, value)}
+            error={errors[field.name]}
+          />
+        ))}
+      </div>
+      <div className="flex gap-3">
+        <Button type="submit">{submitLabel}</Button>
+        <Button variant="secondary" onClick={onCancel}>
+          Cancel
+        </Button>
+      </div>
+    </form>
+  );
+}
+
+export default EmployeeForm;

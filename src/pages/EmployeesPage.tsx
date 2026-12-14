@@ -1,10 +1,12 @@
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router';
 import EmptyState from '../components/common/EmptyState';
 import ErrorMessage from '../components/common/ErrorMessage';
 import Loader from '../components/common/Loader';
 import DepartmentFilter from '../components/employee/DepartmentFilter';
 import EmployeeList from '../components/employee/EmployeeList';
 import SearchBar from '../components/employee/SearchBar';
+import { useAuth } from '../context/AuthContext';
 import { useEmployees } from '../context/EmployeesContext';
 import { useDebounce } from '../hooks/useDebounce';
 import { ALL_DEPARTMENTS, SEARCH_DEBOUNCE_MS } from '../utils/constants';
@@ -13,6 +15,7 @@ import { ALL_DEPARTMENTS, SEARCH_DEBOUNCE_MS } from '../utils/constants';
 // Handles all the states: loading, error, empty, no matches and success.
 function EmployeesPage() {
   const { employees, status, retry } = useEmployees();
+  const { user } = useAuth();
   const [searchText, setSearchText] = useState('');
   const [department, setDepartment] = useState(ALL_DEPARTMENTS);
 
@@ -65,7 +68,18 @@ function EmployeesPage() {
 
   return (
     <section>
-      <h1 className="text-2xl font-bold">Employees</h1>
+      <div className="flex items-center justify-between gap-4">
+        <h1 className="text-2xl font-bold">Employees</h1>
+        {/* Only admins can add (the route is protected too) */}
+        {user?.role === 'admin' && (
+          <Link
+            to="/employees/new"
+            className="rounded-md bg-brand px-4 py-2 font-medium text-white hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2"
+          >
+            Add employee
+          </Link>
+        )}
+      </div>
 
       {/* The filters only make sense once there is a list to filter */}
       {status === 'success' && employees.length > 0 && (

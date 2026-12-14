@@ -1,7 +1,11 @@
-import { Link, useParams } from 'react-router';
+import { useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router';
+import Button from '../components/common/Button';
+import ConfirmDialog from '../components/common/ConfirmDialog';
 import EmptyState from '../components/common/EmptyState';
 import ErrorMessage from '../components/common/ErrorMessage';
 import Loader from '../components/common/Loader';
+import { useAuth } from '../context/AuthContext';
 import { useEmployees } from '../context/EmployeesContext';
 import type { Employee } from '../types/employee';
 
@@ -57,7 +61,13 @@ function EmployeeDetailsPage() {
   // useParams reads the ":id" part of the URL, for example "5" in "/employees/5".
   // It is always a string, but Employee.id is a number, so we convert it.
   const { id } = useParams();
-  const { employees, status, retry } = useEmployees();
+  const { employees, status, retry, deleteEmployee } = useEmployees();
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
+
+  // Only admins see the Edit and Delete buttons (the routes are protected too)
+  const isAdmin = user?.role === 'admin';
 
   const employee = employees.find((e) => e.id === Number(id));
 
@@ -81,7 +91,36 @@ function EmployeeDetailsPage() {
         />
       );
     }
-    return <EmployeeDetails employee={employee} />;
+    return (
+      <>
+        <EmployeeDetails employee={employee} />
+        {isAdmin && (
+          <div className="mt-4 flex gap-3">
+            <Link
+              to={`/employees/${employee.id}/edit`}
+              className="rounded-md bg-brand px-4 py-2 font-medium text-white hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2"
+            >
+              Edit
+            </Link>
+            <Button variant="danger" onClick={() => setIsConfirmOpen(true)}>
+              Delete
+            </Button>
+          </div>
+        )}
+        {isConfirmOpen && (
+          <ConfirmDialog
+            title="Delete employee?"
+            message={`${employee.firstName} ${employee.lastName} will be removed from the directory.`}
+            confirmLabel="Delete"
+            onConfirm={() => {
+              deleteEmployee(employee.id);
+              navigate('/employees');
+            }}
+            onCancel={() => setIsConfirmOpen(false)}
+          />
+        )}
+      </>
+    );
   }
 
   return (

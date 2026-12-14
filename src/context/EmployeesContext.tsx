@@ -6,7 +6,7 @@ import {
   type ReactNode,
 } from 'react';
 import { fetchEmployees } from '../api/employeeApi';
-import type { Employee } from '../types/employee';
+import type { Employee, EmployeeFormData } from '../types/employee';
 import { EMPLOYEES_STORAGE_KEY } from '../utils/constants';
 
 type Status = 'loading' | 'error' | 'success';
@@ -16,11 +16,14 @@ interface EmployeesState {
   status: Status;
 }
 
-// Every way the state can change. Step 6 will add "add", "update" and "delete" here.
+// Every way the state can change
 type EmployeesAction =
   | { type: 'fetch_started' }
   | { type: 'fetch_succeeded'; employees: Employee[] }
-  | { type: 'fetch_failed' };
+  | { type: 'fetch_failed' }
+  | { type: 'employee_added'; data: EmployeeFormData }
+  | { type: 'employee_updated'; employee: Employee }
+  | { type: 'employee_deleted'; id: number };
 
 function employeesReducer(
   state: EmployeesState,
@@ -33,6 +36,26 @@ function employeesReducer(
       return { employees: action.employees, status: 'success' };
     case 'fetch_failed':
       return { ...state, status: 'error' };
+    case 'employee_added': {
+      // The new id is one more than the biggest id, so it never clashes with an existing one
+      const newId = Math.max(0, ...state.employees.map((e) => e.id)) + 1;
+      return {
+        ...state,
+        employees: [...state.employees, { ...action.data, id: newId }],
+      };
+    }
+    case 'employee_updated':
+      return {
+        ...state,
+        employees: state.employees.map((e) =>
+          e.id === action.employee.id ? action.employee : e,
+        ),
+      };
+    case 'employee_deleted':
+      return {
+        ...state,
+        employees: state.employees.filter((e) => e.id !== action.id),
+      };
   }
 }
 
@@ -41,6 +64,9 @@ interface EmployeesContextValue {
   status: Status;
   // Tries to fetch the employees again after an error
   retry: () => void;
+  addEmployee: (data: EmployeeFormData) => void;
+  updateEmployee: (employee: Employee) => void;
+  deleteEmployee: (id: number) => void;
 }
 
 const EmployeesContext = createContext<EmployeesContextValue | null>(null);
@@ -113,8 +139,29 @@ export function EmployeesProvider({ children }: EmployeesProviderProps) {
     dispatch({ type: 'fetch_started' });
   }
 
+  function addEmployee(data: EmployeeFormData) {
+    dispatch({ type: 'employee_added', data });
+  }
+
+  function updateEmployee(employee: Employee) {
+    dispatch({ type: 'employee_updated', employee });
+  }
+
+  function deleteEmployee(id: number) {
+    dispatch({ type: 'employee_deleted', id });
+  }
+
   return (
-    <EmployeesContext value={{ employees, status, retry }}>
+    <EmployeesContext
+      value={{
+        employees,
+        status,
+        retry,
+        addEmployee,
+        updateEmployee,
+        deleteEmployee,
+      }}
+    >
       {children}
     </EmployeesContext>
   );

@@ -6,7 +6,6 @@ import AddEmployeePage from './pages/AddEmployeePage';
 import EditEmployeePage from './pages/EditEmployeePage';
 import EmployeeDetailsPage from './pages/EmployeeDetailsPage';
 import EmployeesPage from './pages/EmployeesPage';
-import FavoritesPage from './pages/FavoritesPage';
 import LoginPage from './pages/LoginPage';
 import NotFoundPage from './pages/NotFoundPage';
 import UnauthorizedPage from './pages/UnauthorizedPage';
@@ -24,7 +23,6 @@ function App() {
         <Route element={<Layout />}>
           <Route path="/employees" element={<EmployeesPage />} />
           <Route path="/employees/:id" element={<EmployeeDetailsPage />} />
-          <Route path="/favorites" element={<FavoritesPage />} />
           <Route path="/unauthorized" element={<UnauthorizedPage />} />
 
           {/* Admin only */}

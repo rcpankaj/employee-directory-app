@@ -38,9 +38,6 @@ function Header() {
           <NavLink to="/employees" className={navLinkClass}>
             Employees
           </NavLink>
-          <NavLink to="/favorites" className={navLinkClass}>
-            Favorites
-          </NavLink>
         </div>
 
         {user && (
