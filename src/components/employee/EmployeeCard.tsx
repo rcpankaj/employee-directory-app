@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import type { Employee } from '../../types/employee';
 
 interface EmployeeCardProps {
@@ -18,7 +19,12 @@ function EmployeeCard({ employee }: EmployeeCardProps) {
       />
       <div className="min-w-0">
         <h2 className="truncate font-semibold text-gray-900 dark:text-gray-100">
-          {fullName}
+          <Link
+            to={`/employees/${employee.id}`}
+            className="hover:underline focus:outline-none focus:ring-2 focus:ring-brand"
+          >
+            {fullName}
+          </Link>
         </h2>
         <p className="truncate text-sm text-gray-600 dark:text-gray-400">
           {employee.title}
