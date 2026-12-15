@@ -1,10 +1,11 @@
-import { useNavigate, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
 import EmptyState from '../components/common/EmptyState';
 import ErrorMessage from '../components/common/ErrorMessage';
 import Loader from '../components/common/Loader';
 import EmployeeForm from '../components/employee/EmployeeForm';
 import { useEmployees } from '../context/EmployeesContext';
 import type { Employee, EmployeeFormData } from '../types/employee';
+import { EYEBROW_CLASSES } from '../utils/styles';
 
 // Admin only (the route is protected by RoleGuard). Shows the form filled with the employee.
 function EditEmployeePage() {
@@ -56,9 +57,37 @@ function EditEmployeePage() {
   }
 
   return (
-    <section>
-      <h1 className="text-2xl font-bold">Edit employee</h1>
-      <div className="mt-4">{renderContent(employee)}</div>
+    <section className="max-w-[960px]">
+      <Link
+        to={`/employees/${id}`}
+        className="inline-flex items-center gap-1.5 rounded text-[13.5px] text-olive hover:text-ink focus:outline-none focus:ring-2 focus:ring-brand dark:text-mist-muted dark:hover:text-mist dark:focus:ring-lime"
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M15 6l-6 6 6 6"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+        Back to employee
+      </Link>
+      <p className={`${EYEBROW_CLASSES} mt-5`}>Edit record</p>
+      <h1 className="mt-2.5 font-display text-3xl font-semibold tracking-tight">
+        Edit employee
+      </h1>
+      <p className="mt-2 text-olive dark:text-mist-muted">
+        Update this teammate&apos;s directory details. Changes are saved in this
+        browser.
+      </p>
+      <div className="mt-6">{renderContent(employee)}</div>
     </section>
   );
 }
