@@ -30,10 +30,10 @@ function ConfirmDialog({
     <dialog
       ref={dialogRef}
       onCancel={onCancel}
-      className="w-full max-w-md rounded-lg bg-white p-6 text-gray-900 backdrop:bg-black/50 dark:bg-gray-800 dark:text-gray-100"
+      className="w-full max-w-md rounded-2xl border border-olive-card bg-white p-6 text-ink backdrop:bg-ink-header/60 dark:border-night-line dark:bg-night-card dark:text-mist"
     >
-      <h2 className="text-lg font-semibold">{title}</h2>
-      <p className="mt-2 text-gray-600 dark:text-gray-400">{message}</p>
+      <h2 className="font-display text-xl font-semibold">{title}</h2>
+      <p className="mt-2 text-olive dark:text-mist-muted">{message}</p>
       <div className="mt-6 flex justify-end gap-3">
         <Button variant="secondary" onClick={onCancel}>
           Cancel

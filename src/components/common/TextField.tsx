@@ -1,5 +1,6 @@
 import clsx from 'clsx';
 import { useId } from 'react';
+import { INPUT_CLASSES } from '../../utils/styles';
 
 interface TextFieldProps {
   label: string;
@@ -27,7 +28,7 @@ function TextField({
     <div>
       <label
         htmlFor={id}
-        className="block text-sm font-medium text-gray-700 dark:text-gray-300"
+        className="mb-1.5 block text-xs font-semibold text-olive dark:text-mist-muted"
       >
         {label}
       </label>
@@ -40,10 +41,8 @@ function TextField({
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
         className={clsx(
-          'mt-1 block w-full rounded-md border bg-white px-3 py-2 text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand dark:bg-gray-800 dark:text-gray-100',
-          error
-            ? 'border-red-500 dark:border-red-400'
-            : 'border-gray-300 dark:border-gray-600',
+          INPUT_CLASSES,
+          error && 'border-red-500 dark:border-red-400',
         )}
       />
       {error && (

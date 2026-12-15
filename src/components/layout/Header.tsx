@@ -2,14 +2,15 @@ import clsx from 'clsx';
 import { Link, NavLink, useNavigate } from 'react-router';
 import { useAuth } from '../../context/AuthContext';
 import { ROLE_LABELS } from '../../utils/constants';
+import Logo from '../common/Logo';
 
 // NavLink tells us if its link matches the current URL, so we can highlight it.
 function navLinkClass({ isActive }: { isActive: boolean }) {
   return clsx(
-    'rounded-md px-3 py-2 text-sm font-medium',
+    'rounded-lg px-3 py-1.5 text-[13px]',
     isActive
-      ? 'bg-brand text-white'
-      : 'text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800',
+      ? 'bg-cream/15 font-medium text-cream'
+      : 'text-cream/70 hover:text-cream',
   );
 }
 
@@ -23,18 +24,15 @@ function Header() {
   }
 
   return (
-    <header className="border-b border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-950">
+    <header className="bg-ink-header text-cream dark:border-b dark:border-night-line">
       <nav
         aria-label="Main"
-        className="flex flex-wrap items-center gap-4 p-4 sm:px-6"
+        className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3.5 sm:px-10"
       >
-        <Link
-          to="/employees"
-          className="text-lg font-bold text-brand dark:text-white"
-        >
-          Employee Directory
+        <Link to="/employees" className="rounded-lg">
+          <Logo />
         </Link>
-        <div className="flex gap-2">
+        <div className="flex gap-1 sm:ml-2">
           <NavLink to="/employees" className={navLinkClass}>
             Employees
           </NavLink>
@@ -42,16 +40,46 @@ function Header() {
 
         {user && (
           <div className="ml-auto flex items-center gap-3">
-            <span className="text-sm font-medium">{user.name}</span>
-            <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-700 dark:bg-gray-800 dark:text-gray-300">
-              {ROLE_LABELS[user.role]}
+            <span
+              className={clsx(
+                'inline-flex items-center rounded-full px-3 py-1 text-xs',
+                user.role === 'admin'
+                  ? 'bg-lime font-semibold text-ink-header'
+                  : 'border border-cream/25 text-cream/80',
+              )}
+            >
+              {ROLE_LABELS[user.role]} access
+            </span>
+            <span className="hidden text-[13.5px] font-medium sm:inline">
+              {user.name}
             </span>
             <button
               type="button"
               onClick={handleLogout}
-              className="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
+              aria-label="Log out"
+              className="inline-flex rounded-lg p-1.5 text-cream/70 hover:text-cream focus:outline-none focus:ring-2 focus:ring-lime"
             >
-              Log out
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M15 12H4m0 0 3.5-3.5M4 12l3.5 3.5"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M11 5h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-6"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+              </svg>
             </button>
           </div>
         )}

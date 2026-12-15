@@ -1,13 +1,16 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import Button from '../components/common/Button';
+import ButtonLink from '../components/common/ButtonLink';
 import ConfirmDialog from '../components/common/ConfirmDialog';
 import EmptyState from '../components/common/EmptyState';
 import ErrorMessage from '../components/common/ErrorMessage';
 import Loader from '../components/common/Loader';
+import DepartmentBadge from '../components/employee/DepartmentBadge';
 import { useAuth } from '../context/AuthContext';
 import { useEmployees } from '../context/EmployeesContext';
 import type { Employee } from '../types/employee';
+import { CARD_CLASSES } from '../utils/styles';
 
 interface DetailRowProps {
   label: string;
@@ -17,9 +20,11 @@ interface DetailRowProps {
 // One "label: value" line, for example "Email: john@x.com".
 function DetailRow({ label, value }: DetailRowProps) {
   return (
-    <div>
-      <dt className="text-sm text-gray-600 dark:text-gray-400">{label}</dt>
-      <dd className="break-words font-medium text-gray-900 dark:text-gray-100">
+    <div className="border-t border-olive-card py-4 dark:border-night-line">
+      <dt className="mb-1 text-xs text-olive-soft dark:text-mist-muted">
+        {label}
+      </dt>
+      <dd className="break-words font-medium text-ink dark:text-mist">
         {value}
       </dd>
     </div>
@@ -34,24 +39,29 @@ function EmployeeDetails({ employee }: EmployeeDetailsProps) {
   const fullName = `${employee.firstName} ${employee.lastName}`;
 
   return (
-    <article className="flex flex-col gap-6 rounded-lg border border-gray-200 bg-white p-6 sm:flex-row dark:border-gray-700 dark:bg-gray-800">
-      <img
-        src={employee.image}
-        alt={fullName}
-        className="h-32 w-32 shrink-0 rounded-full bg-gray-100 dark:bg-gray-700"
-      />
-      <div className="min-w-0">
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
-          {fullName}
-        </h1>
-        <p className="text-gray-600 dark:text-gray-400">{employee.title}</p>
-        <dl className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <DetailRow label="Department" value={employee.department} />
-          <DetailRow label="City" value={employee.city} />
-          <DetailRow label="Email" value={employee.email} />
-          <DetailRow label="Phone" value={employee.phone} />
-        </dl>
+    <article className={`${CARD_CLASSES} overflow-hidden`}>
+      <div className="flex flex-col gap-5 p-6 sm:flex-row sm:items-start sm:p-8">
+        <img
+          src={employee.image}
+          alt={fullName}
+          className="h-20 w-20 shrink-0 rounded-full bg-cream dark:bg-night-input"
+        />
+        <div className="min-w-0 flex-1">
+          <h1 className="font-display text-3xl font-semibold tracking-tight">
+            {fullName}
+          </h1>
+          <p className="mb-3 mt-1 text-olive dark:text-mist-muted">
+            {employee.title}
+          </p>
+          <DepartmentBadge department={employee.department} />
+        </div>
       </div>
+      <dl className="grid grid-cols-1 gap-x-12 px-6 pb-4 sm:grid-cols-2 sm:px-8">
+        <DetailRow label="Department" value={employee.department} />
+        <DetailRow label="City" value={employee.city} />
+        <DetailRow label="Email" value={employee.email} />
+        <DetailRow label="Phone" value={employee.phone} />
+      </dl>
     </article>
   );
 }
@@ -94,18 +104,17 @@ function EmployeeDetailsPage() {
     return (
       <>
         <EmployeeDetails employee={employee} />
-        {isAdmin && (
-          <div className="mt-4 flex gap-3">
-            <Link
-              to={`/employees/${employee.id}/edit`}
-              className="rounded-md bg-brand px-4 py-2 font-medium text-white hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2"
-            >
-              Edit
-            </Link>
+        {isAdmin ? (
+          <div className="mt-5 flex flex-wrap gap-3">
+            <ButtonLink to={`/employees/${employee.id}/edit`}>Edit</ButtonLink>
             <Button variant="danger" onClick={() => setIsConfirmOpen(true)}>
               Delete
             </Button>
           </div>
+        ) : (
+          <p className="mt-4 text-[12.5px] text-olive-soft dark:text-mist-muted">
+            You can view this record. Editing is limited to admins.
+          </p>
         )}
         {isConfirmOpen && (
           <ConfirmDialog
@@ -124,14 +133,29 @@ function EmployeeDetailsPage() {
   }
 
   return (
-    <section>
+    <section className="max-w-[960px]">
       <Link
         to="/employees"
-        className="text-brand hover:underline focus:outline-none focus:ring-2 focus:ring-brand dark:text-indigo-400"
+        className="inline-flex items-center gap-1.5 rounded text-[13.5px] text-olive hover:text-ink focus:outline-none focus:ring-2 focus:ring-brand dark:text-mist-muted dark:hover:text-mist dark:focus:ring-lime"
       >
-        ← Back to employees
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M15 6l-6 6 6 6"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+        Back to employees
       </Link>
-      <div className="mt-4">{renderContent()}</div>
+      <div className="mt-5">{renderContent()}</div>
     </section>
   );
 }

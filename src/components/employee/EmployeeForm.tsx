@@ -4,6 +4,7 @@ import {
   validateEmployeeForm,
   type EmployeeFormErrors,
 } from '../../utils/validators';
+import { CARD_CLASSES } from '../../utils/styles';
 import Button from '../common/Button';
 import TextField from '../common/TextField';
 
@@ -69,9 +70,9 @@ function EmployeeForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="space-y-4 rounded-lg border border-gray-200 bg-white p-6 lg:max-w-2xl dark:border-gray-700 dark:bg-gray-800"
+      className={`${CARD_CLASSES} p-6 sm:p-8`}
     >
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2">
         {FIELDS.map((field) => (
           <TextField
             key={field.name}
@@ -83,7 +84,7 @@ function EmployeeForm({
           />
         ))}
       </div>
-      <div className="flex gap-3">
+      <div className="mt-6 flex flex-wrap gap-3 border-t border-olive-card pt-6 dark:border-night-line">
         <Button type="submit">{submitLabel}</Button>
         <Button variant="secondary" onClick={onCancel}>
           Cancel

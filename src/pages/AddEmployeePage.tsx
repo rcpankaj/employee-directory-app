@@ -1,10 +1,11 @@
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import ErrorMessage from '../components/common/ErrorMessage';
 import Loader from '../components/common/Loader';
 import EmployeeForm from '../components/employee/EmployeeForm';
 import { useEmployees } from '../context/EmployeesContext';
 import type { EmployeeFormData } from '../types/employee';
 import { DEFAULT_EMPLOYEE_IMAGE } from '../utils/constants';
+import { EYEBROW_CLASSES } from '../utils/styles';
 
 const EMPTY_FORM: EmployeeFormData = {
   firstName: '',
@@ -51,9 +52,36 @@ function AddEmployeePage() {
   }
 
   return (
-    <section>
-      <h1 className="text-2xl font-bold">Add employee</h1>
-      <div className="mt-4">{renderContent()}</div>
+    <section className="max-w-[960px]">
+      <Link
+        to="/employees"
+        className="inline-flex items-center gap-1.5 rounded text-[13.5px] text-olive hover:text-ink focus:outline-none focus:ring-2 focus:ring-brand dark:text-mist-muted dark:hover:text-mist dark:focus:ring-lime"
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M15 6l-6 6 6 6"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+        Back to employees
+      </Link>
+      <p className={`${EYEBROW_CLASSES} mt-5`}>New record</p>
+      <h1 className="mt-2.5 font-display text-3xl font-semibold tracking-tight">
+        Add employee
+      </h1>
+      <p className="mt-2 text-olive dark:text-mist-muted">
+        Add a teammate to the directory. They show up in the list once saved.
+      </p>
+      <div className="mt-6">{renderContent()}</div>
     </section>
   );
 }

@@ -21,6 +21,12 @@ export const ROLE_LABELS: Record<Role, string> = {
   user: 'User',
 };
 
+// A short line under each role on the login page
+export const ROLE_DESCRIPTIONS: Record<Role, string> = {
+  admin: 'Manage employees',
+  user: 'Browse the directory',
+};
+
 // How long to wait after the last keystroke before searching (in milliseconds)
 export const SEARCH_DEBOUNCE_MS = 300;
 

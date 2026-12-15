@@ -6,7 +6,7 @@ function Layout() {
   return (
     <>
       <Header />
-      <main className="p-4 sm:p-6">
+      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-10">
         <Outlet />
       </main>
     </>
