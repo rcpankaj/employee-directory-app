@@ -6,6 +6,7 @@ interface TextFieldProps {
   label: string;
   value: string;
   onChange: (value: string) => void;
+  onBlur?: () => void;
   type?: 'text' | 'password' | 'email' | 'tel';
   error?: string;
   autoComplete?: string;
@@ -16,6 +17,7 @@ function TextField({
   label,
   value,
   onChange,
+  onBlur,
   type = 'text',
   error,
   autoComplete,
@@ -37,6 +39,7 @@ function TextField({
         type={type}
         value={value}
         onChange={(event) => onChange(event.target.value)}
+        onBlur={onBlur}
         autoComplete={autoComplete}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
