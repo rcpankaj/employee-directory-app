@@ -41,9 +41,18 @@ function EmployeeForm({
   const [errors, setErrors] = useState<EmployeeFormErrors>({});
 
   function handleChange(name: keyof EmployeeFormData, value: string) {
-    setValues({ ...values, [name]: value });
-    // Remove the error of the field the user is fixing
-    setErrors({ ...errors, [name]: undefined });
+    const newValues = { ...values, [name]: value };
+    setValues(newValues);
+    // Only re-check a field that already shows an error, so the message
+    // updates while the user fixes it. Other fields wait until they lose focus.
+    if (errors[name]) {
+      setErrors({ ...errors, [name]: validateEmployeeForm(newValues)[name] });
+    }
+  }
+
+  // Runs when the user leaves a field (the "blur" event): check only that field
+  function handleBlur(name: keyof EmployeeFormData) {
+    setErrors({ ...errors, [name]: validateEmployeeForm(values)[name] });
   }
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
@@ -80,6 +89,7 @@ function EmployeeForm({
             type={field.type}
             value={values[field.name]}
             onChange={(value) => handleChange(field.name, value)}
+            onBlur={() => handleBlur(field.name)}
             error={errors[field.name]}
           />
         ))}
